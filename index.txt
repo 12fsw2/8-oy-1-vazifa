@@ -1,0 +1,467 @@
+Microsoft Windows [Version 10.0.26200.8246]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\User>docker version
+Client:
+ Version:           29.4.2
+ API version:       1.54
+ Go version:        go1.26.2
+ Git commit:        055a478
+ Built:             Fri May  1 01:27:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.72.0 (225998)
+ Engine:
+  Version:          29.4.2
+  API version:      1.54 (minimum version 1.40)
+  Go version:       go1.26.2
+  Git commit:       d329809
+  Built:            Fri May  1 01:24:36 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.2.3
+  GitCommit:        77c84241c7cbdd9b4eca2591793e3d4f4317c590
+ runc:
+  Version:          1.3.5
+  GitCommit:        v1.3.5-0-g488fc13e
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+C:\Users\User>docker search postgres
+NAME                       DESCRIPTION                                     STARS     OFFICIAL
+postgres                   The PostgreSQL object-relational database sy…   14901     [OK]
+cimg/postgres                                                              9
+circleci/postgres          The PostgreSQL object-relational database sy…   35
+kasmweb/postgres           Postgres image maintained by Kasm Technologi…   6
+elestio/postgres           Postgres, verified and packaged by Elestio      2
+ubuntu/postgres            PostgreSQL is an open source object-relation…   44
+chainguard/postgres        Build, ship and run secure software with Cha…   1
+cleanstart/postgres        Secure by Design, Built for Speed, Hardened …   0
+artifacthub/postgres                                                       0
+geokrety/postgres          Postgres with postgis + quantile and amqp ex…   0
+corpusops/postgres         https://github.com/corpusops/docker-images/     0
+rootpublic/postgres                                                        0
+dockette/postgres          My PostgreSQL image with tunning and preinst…   1
+vulhub/postgres                                                            1
+wayofdev/postgres                                                          0
+pgrouting/postgres          Postgres Docker images with PostGIS and dep…   0
+uselagoon/postgres                                                         0
+openeuler/postgres                                                         0
+clarinpl/postgres                                                          0
+supabase/postgres          Unmodified Postgres with some useful plugins…   75
+mosipdev/postgres                                                          0
+brimstone/postgres         postgres image with traefik-cert support        0
+trainlineeurope/postgres   Extended version of official Postgres https:…   0
+blacklabelops/postgres     Postgres Image for Atlassian Applications       4
+fredboat/postgres          PostgreSQL 10.0 used in FredBoat's docker-co…   1
+
+C:\Users\User>docker pull postgres
+Using default tag: latest
+latest: Pulling from library/postgres
+479918537f59: Pull complete
+550df04ae070: Pull complete
+2c71b11837a2: Pull complete
+d9019a56de83: Pull complete
+81a21d8601fa: Pull complete
+631436d0d0b7: Pull complete
+7572aa056bba: Pull complete
+31e4e3208450: Pull complete
+ef9aa5783c64: Pull complete
+6e38a999e99d: Pull complete
+0337286b2934: Pull complete
+c52cb585fd05: Pull complete
+771ff4140da5: Download complete
+934026d9e7a5: Download complete
+Digest: sha256:7e32e9833a6fb1c92c32552794cb6ed569d51b445a54907d35fc112ef39684db
+Status: Downloaded newer image for postgres:latest
+docker.io/library/postgres:latest
+
+What's next:
+    View a summary of image vulnerabilities and recommendations → docker scout quickview postgres
+
+C:\Users\User>docker run -d node:alpine
+Unable to find image 'node:alpine' locally
+alpine: Pulling from library/node
+d2185f7be4dc: Pull complete
+6a0ac1617861: Pull complete
+953c2422cbe0: Pull complete
+013f690102c8: Download complete
+e86217d7cf38: Download complete
+Digest: sha256:e71ac5e964b9201072425d59d2e876359efa25dc96bb1768cb73295728d6e4ea
+Status: Downloaded newer image for node:alpine
+55f670d71342615b655791e6d8faaff15e1e401265782dfa11bcb01308a5dca5
+
+C:\Users\User>docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+C:\Users\User>docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+45bb3b178839   nginx     "/docker-entrypoint.…"   12 minutes ago   Up 10 seconds   0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   vigilant_shamir
+
+C:\Users\User>docker ps -a
+CONTAINER ID   IMAGE                             COMMAND                  CREATED          STATUS                        PORTS                                     NAMES
+55f670d71342   node:alpine                       "docker-entrypoint.s…"   2 minutes ago    Exited (0) 2 minutes ago                                                quizzical_neumann
+45bb3b178839   nginx                             "/docker-entrypoint.…"   13 minutes ago   Up 51 seconds                 0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   vigilant_shamir
+c5641491de62   nginx                             "/docker-entrypoint.…"   14 minutes ago   Created                                                                 blissful_lewin
+7678ff6fbff2   nginx                             "/docker-entrypoint.…"   15 minutes ago   Created                                                                 xenodochial_nash
+7f7c9652a16b   nginx                             "/docker-entrypoint.…"   16 minutes ago   Exited (0) 10 minutes ago                                               friendly_snyder
+403e4711f970   nginx                             "/docker-entrypoint.…"   24 minutes ago   Exited (0) 10 minutes ago                                               test_nginx
+d871d0c526bb   nginx                             "/docker-entrypoint.…"   26 minutes ago   Exited (0) 10 minutes ago                                               sharp_galois
+a8d2bb331776   nginx                             "/docker-entrypoint.…"   29 minutes ago   Exited (0) 10 minutes ago                                               zealous_albattani
+3519cea791ae   docker/welcome-to-docker:latest   "/docker-entrypoint.…"   24 hours ago     Exited (255) 54 minutes ago   0.0.0.0:8088->80/tcp                      welcome-to-docker
+
+C:\Users\User>docker ps --help
+Usage:  docker ps [OPTIONS]
+
+List containers
+
+Aliases:
+  docker container ls, docker container list, docker container ps, docker ps
+
+Options:
+  -a, --all             Show all containers (default shows just running)
+  -f, --filter filter   Filter output based on conditions provided
+      --format string   Format output using a custom template:
+                        'table':            Print output in table format
+                        with column headers (default)
+                        'table TEMPLATE':   Print output in table format
+                        using the given Go template
+                        'json':             Print in JSON format
+                        'TEMPLATE':         Print output using the given
+                        Go template.
+                        Refer to https://docs.docker.com/go/formatting/
+                        for more information about formatting output with
+                        templates
+  -n, --last int        Show n last created containers (includes all
+                        states) (default -1)
+  -l, --latest          Show the latest created container (includes all
+                        states)
+      --no-trunc        Don't truncate output
+  -q, --quiet           Only display container IDs
+  -s, --size            Display total file sizes
+
+C:\Users\User>docker stop your_container_id
+Error response from daemon: No such container: your_container_id
+
+C:\Users\User>docker stop mynginx
+Error response from daemon: No such container: mynginx
+
+C:\Users\User>docker stop a1b2c3d4e5f6
+Error response from daemon: No such container: a1b2c3d4e5f6
+
+C:\Users\User>docker run --name mynginx -p 8090:80 -d nginx
+119e232226b77bc3c68e2edb9caa5f712f4c1dbc4710e449d07085917ff1955b
+
+What's next:
+    Debug this container error with Gordon → docker ai "help me fix this container error"
+docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint mynginx (8ab6f534ef204cf763ddffcb57561e434146b396ffd0efa2458ed2180a4f72de): Bind for 0.0.0.0:8090 failed: port is already allocated
+
+Run 'docker run --help' for more information
+
+C:\Users\User>docker run --name mynginx2 -p 9000:80 -d nginx
+732a6e983a679cf24951e69411ec30e8960d3fa70a1c2ca6438f060552baffc4
+
+C:\Users\User>docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS         PORTS                                     NAMES
+732a6e983a67   nginx     "/docker-entrypoint.…"   8 seconds ago    Up 7 seconds   0.0.0.0:9000->80/tcp, [::]:9000->80/tcp   mynginx2
+45bb3b178839   nginx     "/docker-entrypoint.…"   18 minutes ago   Up 5 minutes   0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   vigilant_shamir
+
+C:\Users\User>docker stop 732a6e983a67
+732a6e983a67
+
+C:\Users\User>docker rm 732a6e983a67
+732a6e983a67
+
+C:\Users\User>docker container prune
+WARNING! This will remove all stopped containers.
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
+119e232226b77bc3c68e2edb9caa5f712f4c1dbc4710e449d07085917ff1955b
+55f670d71342615b655791e6d8faaff15e1e401265782dfa11bcb01308a5dca5
+c5641491de621a72182d7123fcf173b17c7df70525932367c6c839d5a1bbbd80
+7678ff6fbff27282a084001c05cc1ea39fca2b9c55dfc26de0a579ed68e5bef7
+7f7c9652a16b8ecc0064946091b881c6bc1fee3c7a97041cedf790099828419f
+403e4711f970a5c9ae6bbaa4131fe245aef4847b84b462464c7903623c84fd8f
+d871d0c526bb85302a45d9b02061739e469fc3c0678fe8c48f57dc26f09a3818
+a8d2bb331776ba34e0f660aaf1c5106efb7ad9a184a5ee28994cbf4480db8916
+3519cea791ae29316a0a8189daa379ec5bca43c98273cfa13b0045856ab7b7d2
+
+Total reclaimed space: 409.6kB
+
+C:\Users\User>docker image ls
+                                                        i Info →   U  In Use
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+docker/welcome-to-docker:latest
+                            c4d56c24da4f       22.2MB         6.03MB
+nginx:latest                1881968aff6f        240MB         65.8MB    U
+node:alpine                 e71ac5e964b9        248MB         62.6MB
+postgres:latest             7e32e9833a6f        649MB          168MB
+
+C:\Users\User>docker rmi c4d56c24da4f
+Untagged: docker/welcome-to-docker:latest
+Deleted: sha256:c4d56c24da4f009ecf8352146b43497fe78953edb4c679b841732beb97e588b0
+
+C:\Users\User>docker run -it busybox
+Unable to find image 'busybox:latest' locally
+latest: Pulling from library/busybox
+481282afbc43: Pull complete
+aecba0016ef2: Download complete
+Digest: sha256:1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e
+Status: Downloaded newer image for busybox:latest
+/ # exit
+
+C:\Users\User>docker run -d nginx
+c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba
+
+C:\Users\User>docker ps
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+c0712e3e74d8   nginx     "/docker-entrypoint.…"   17 seconds ago   Up 16 seconds   80/tcp                                    nervous_moore
+45bb3b178839   nginx     "/docker-entrypoint.…"   27 minutes ago   Up 14 minutes   0.0.0.0:8090->80/tcp, [::]:8090->80/tcp   vigilant_shamir
+
+C:\Users\User>docker container inspect c0712e3e74d8
+[
+    {
+        "Id": "c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba",
+        "Created": "2026-05-12T06:31:51.806943847Z",
+        "Path": "/docker-entrypoint.sh",
+        "Args": [
+            "nginx",
+            "-g",
+            "daemon off;"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 961,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-05-12T06:31:51.897952376Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:1881968aff6f7cdcc4b888c00a11f4ce241ad7ec957e0cb4a9e19e93a3ff87ea",
+        "ResolvConfPath": "/var/lib/docker/containers/c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba/hostname",
+        "HostsPath": "/var/lib/docker/containers/c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba/hosts",
+        "LogPath": "/var/lib/docker/containers/c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba/c0712e3e74d8cfef175d6077f8d9b24e14049f674a82c98021239fd492714cba-json.log",
+        "Name": "/nervous_moore",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                41,
+                76
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "c0712e3e74d8",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "80/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NGINX_VERSION=1.29.8",
+                "NJS_VERSION=0.9.6",
+                "NJS_RELEASE=1~trixie",
+                "ACME_VERSION=0.3.1",
+                "PKG_RELEASE=1~trixie",
+                "DYNPKG_RELEASE=1~trixie"
+            ],
+            "Cmd": [
+                "nginx",
+                "-g",
+                "daemon off;"
+            ],
+            "Image": "nginx",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "maintainer": "NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e"
+            },
+            "StopSignal": "SIGQUIT",
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "SandboxID": "3a859e8ab8d8a7b4473813292d75547524ed54aa133047418151bff427aa9608",
+            "SandboxKey": "/var/run/docker/netns/3a859e8ab8d8",
+            "Ports": {
+                "80/tcp": null
+            },
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "bd06e860a21f61b323f1a77e536e44973c4afefc570438b9c5dd9b7e5e1d8f3d",
+                    "EndpointID": "b22ed6d059cf2a65c8b23353673907b7147a27545c0b32efc9d57d6e4840ab51",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.3",
+                    "MacAddress": "3e:d5:05:50:b3:79",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ab15d428b6a7121511a38221591a41f835933ac16f996fafd102d128a0fa20f7",
+            "size": 2290,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:486b1c3d3a6a836d2518d5ac1a7b522050a034ae83b47c063fd45d550b2b9dbf",
+                "org.opencontainers.image.base.name": "debian:trixie-slim",
+                "org.opencontainers.image.created": "2026-05-08T19:22:14Z",
+                "org.opencontainers.image.revision": "71081b25390771f6b1275ddf7c73c965f304493f",
+                "org.opencontainers.image.source": "https://github.com/nginx/docker-nginx.git#71081b25390771f6b1275ddf7c73c965f304493f:mainline/debian",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/nginx",
+                "org.opencontainers.image.version": "1.29.8"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+
+C:\Users\User>docker stop c0712e3e74d8
+c0712e3e74d8
+
+C:\Users\User>docker rm c0712e3e74d8
+c0712e3e74d8
+
+C:\Users\User>docker kill $(docker ps -q)
+unknown shorthand flag: 'q' in -q)
+
+Usage:  docker kill [OPTIONS] CONTAINER [CONTAINER...]
+
+Run 'docker kill --help' for more information
+
+C:\Users\User>for /f %i in ('docker ps -q') do docker kill %i
+
+C:\Users\User>docker kill 45bb3b178839
+45bb3b178839
+
+C:\Users\User>
